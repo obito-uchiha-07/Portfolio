@@ -1,186 +1,401 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>𝕺𝖇𝖎𝖙𝖔 𝖀𝖈𝖍𝖎𝖍𝖆</title>
-<meta name="theme-color" content="#dc2626">
+<meta name="theme-color" content="#09090d">
+<title>OBITO UCHIHA</title>
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.6; overflow-x: hidden; }
-.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-.lock { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; z-index: 9999; background: radial-gradient(ellipse at top, #1a0a1a 0%, #0a0a0a 60%); overflow-y: auto; }
-.lock h1 { font-size: 30px; margin-bottom: 10px; background: linear-gradient(135deg, #dc2626, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 3px; }
-.lock .sub { color: #666; font-size: 13px; letter-spacing: 3px; margin-bottom: 20px; }
-.lock .did-box { background: #141414; border: 2px solid #dc2626; border-radius: 12px; padding: 20px 24px; margin: 12px 0; max-width: 400px; width: 100%; position: relative; }
-.lock .did-label { font-size: 11px; color: #666; letter-spacing: 3px; margin-bottom: 8px; }
-.lock .did-value { font-size: 16px; font-family: monospace; color: #fca5a5; word-break: break-all; letter-spacing: 1px; padding-right: 40px; }
-.copy-btn { position: absolute; right: 12px; bottom: 20px; background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.4); color: #fca5a5; font-size: 18px; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.lock button.primary { padding: 14px 40px; border-radius: 8px; border: none; background: linear-gradient(135deg, #dc2626, #7c3aed); color: white; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 2px; margin-top: 16px; }
-.lock button.request { padding: 12px 30px; border-radius: 8px; border: 1px solid #444; background: transparent; color: #a5b4fc; font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: 1px; margin-top: 10px; }
-.lock .status { margin-top: 16px; font-size: 13px; color: #fbbf24; min-height: 24px; max-width: 400px; }
-.lock .status.err { color: #f87171; }
-.lock .status.ok { color: #4ade80; }
-.lock .icon { font-size: 60px; margin-bottom: 20px; }
-.copy-toast { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); background: #14532d; color: #86efac; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 99999; }
-.copy-toast.show { opacity: 1; }
-.hidden { display: none !important; }
-.hero { min-height: 100vh; display: flex; align-items: center; padding: 60px 0 40px; background: radial-gradient(ellipse at top, #1a0a1a 0%, #0a0a0a 60%); }
-.hero-inner { display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
-.avatar { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4); border: 4px solid #dc2626; background: linear-gradient(135deg, #dc2626, #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 800; color: white; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
-.hero-text { max-width: 600px; }
-.hero-text h1 { font-size: 44px; font-weight: 800; margin-bottom: 12px; background: linear-gradient(135deg, #fff, #dc2626); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; word-break: break-word; letter-spacing: 3px; line-height: 1.2; }
-.hero-text .tagline { font-size: 17px; color: #888; margin-bottom: 24px; }
-.hero-text .uid-box { display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px 8px 18px; background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 100px; font-size: 14px; color: #fca5a5; font-family: monospace; margin-bottom: 24px; }
-.uid-copy-btn { background: rgba(220, 38, 38, 0.3); border: 1px solid rgba(220, 38, 38, 0.5); color: #fca5a5; font-size: 14px; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
-.hero-text .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; justify-content: center; }
-.badge { padding: 7px 16px; background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 100px; font-size: 13px; color: #fca5a5; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.btn { padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-block; border: none; cursor: pointer; }
-.btn-primary { background: linear-gradient(135deg, #dc2626, #7c3aed); color: white; }
-section { padding: 60px 0; min-height: 100px; }
-.section-title { font-size: 28px; font-weight: 800; margin-bottom: 30px; display: flex; align-items: center; gap: 12px; }
-.section-title::before { content: ''; width: 4px; height: 28px; background: linear-gradient(135deg, #dc2626, #7c3aed); border-radius: 2px; }
-footer { padding: 40px 0; text-align: center; color: #555; font-size: 14px; border-top: 1px solid #1a1a1a; }
-@media (max-width: 600px) {
-  .hero-text h1 { font-size: 30px; }
-  .avatar { width: 150px; height: 150px; }
-  .section-title { font-size: 22px; }
+:root {
+  --bg:#09090d;
+  --panel:#121218;
+  --panel2:#191920;
+  --red:#b51f35;
+  --red2:#ed304b;
+  --text:#f4f4f6;
+  --muted:#92929f;
+  --border:#292932;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  height:66px;padding:0 18px;display:flex;
+  align-items:center;justify-content:space-between;
+  background:#101015;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--red2)}
+.status{font-size:11px;color:#65d99a}
+nav{
+  display:flex;gap:8px;padding:12px;
+  overflow-x:auto;background:#0d0d12;
+  border-bottom:1px solid var(--border);
+}
+nav button,.btn{
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--text);padding:11px 14px;border-radius:9px;
+  cursor:pointer;font-weight:700;white-space:nowrap;
+}
+nav button.active,.primary{
+  background:var(--red);border-color:var(--red);
+}
+main{max-width:850px;margin:auto;padding:18px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:25px;margin:12px 0 5px}
+h2{font-size:17px;margin:0 0 15px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:17px;margin:14px 0;
+}
+.eyebrow{
+  font-size:10px;letter-spacing:2px;color:var(--red2);
+  font-weight:bold;
+}
+label{display:block;font-size:12px;color:var(--muted);margin:13px 0 7px}
+input,select{
+  width:100%;padding:13px;border-radius:8px;
+  border:1px solid var(--border);background:#09090e;
+  color:white;font-size:15px;outline:none;
+}
+input:focus,select:focus{border-color:var(--red)}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
+.btn{margin-top:12px}
+.primary{color:white}
+.danger{border-color:#752332;color:#ff7789}
+.stat{
+  display:flex;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.stat:last-child{border:0}
+.value{color:#ff667c;font-weight:bold}
+.log{
+  font-size:12px;color:var(--muted);
+  padding:9px 0;border-bottom:1px solid var(--border);
+  overflow-wrap:anywhere;
+}
+.range{accent-color:var(--red);padding:0}
+#floatPanel{
+  position:fixed;z-index:50;right:14px;bottom:75px;
+  width:250px;background:#15151d;
+  border:1px solid var(--red);border-radius:12px;
+  box-shadow:0 8px 35px #000b;overflow:hidden;
+}
+.floatHead{
+  background:#241018;padding:12px;
+  display:flex;justify-content:space-between;
+  cursor:move;font-size:12px;font-weight:bold;
+}
+.floatBody{padding:13px;font-size:12px}
+.floatBody p{color:var(--muted)}
+.floatBody strong{color:#ff647b}
+#toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);
+  background:#25252d;padding:12px 18px;
+  border-radius:9px;display:none;z-index:100;
+  font-size:13px;
+}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+.hidden{display:none!important}
+@media(max-width:450px){
+  main{padding:12px}
+  h1{font-size:22px}
+  #floatPanel{right:8px;bottom:65px}
 }
 </style>
 </head>
+
 <body>
-<div class="copy-toast" id="copyToast">✅ Copied!</div>
-<div class="lock" id="lockScreen">
-  <div class="icon">🔒</div>
-  <h1>𝕺𝖇𝖎𝖙𝖔 𝖀𝖈𝖍𝖎𝖍𝖆</h1>
-  <div class="sub">ACCESS REQUIRED</div>
-  <div class="did-box">
-    <div class="did-label">YOUR DEVICE ID</div>
-    <div class="did-value" id="deviceIdBox">Loading...</div>
-    <button class="copy-btn" onclick="copyDeviceId()">📋</button>
+<header>
+  <div class="brand">OBITO <span>UCHIHA</span></div>
+  <div class="status">● INTERFACE READY</div>
+</header>
+
+<nav>
+  <button class="active" data-page="home">HOME</button>
+  <button data-page="rid">RID CONSOLE</button>
+  <button data-page="floating">FLOATING</button>
+  <button data-page="logs">ACTIVITY</button>
+</nav>
+
+<main>
+<section class="page active" id="home">
+  <div class="eyebrow">OBITO CONTROL CENTER</div>
+  <h1>WELCOME BACK.</h1>
+  <p class="sub">Your personal Crazy Alpaca interface.</p>
+
+  <div class="card">
+    <h2>System overview</h2>
+    <div class="stat"><span>Interface</span><span class="value">ONLINE</span></div>
+    <div class="stat"><span>RID sequences</span><span id="ridCount">0 / 2</span></div>
+    <div class="stat"><span>Session status</span><span class="value" id="homeStatus">IDLE</span></div>
+    <div class="stat"><span>Floating panel</span><span id="floatStatus">ON</span></div>
   </div>
-  <p style="font-size: 12px; color: #888; max-width: 400px;">ID copy karo owner ko bhejo. Ya REQUEST dabao.</p>
-  <button class="primary" onclick="checkApproval()">✅ CHECK APPROVAL</button>
-  <button class="request" onclick="requestAccess()">📩 REQUEST ACCESS</button>
-  <div class="status" id="lockStatus">Waiting for approval...</div>
-</div>
-<div id="mainApp" class="hidden">
-  <div class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="avatar" id="avatarBox">𝕺</div>
-        <div class="hero-text">
-          <h1>𝕺𝖇𝖎𝖙𝖔 𝖀𝖈𝖍𝖎𝖍𝖆</h1>
-          <p class="tagline">Gamer • App Developer • Digital Creator</p>
-          <div class="uid-box">
-            <span>UID: 384969427</span>
-            <button class="uid-copy-btn" onclick="copyUid()" title="Copy UID">📋</button>
-          </div>
-          <div class="badges">
-            <span class="badge">🎮 Gamer</span>
-            <span class="badge">💻 Developer</span>
-            <span class="badge">🎨 Creator</span>
-          </div>
-          <div class="cta">
-            <a href="weplay://" class="btn btn-primary">Contact Me on WePlay</a>
-          </div>
-        </div>
-      </div>
+
+  <div class="card">
+    <h2>Quick actions</h2>
+    <div class="row">
+      <button class="btn primary" onclick="showPage('rid')">ENTER RID</button>
+      <button class="btn" onclick="showPage('floating')">PANEL SETTINGS</button>
     </div>
+    <p class="sub">This interface stores your local preferences. It does not connect to or automate the game server.</p>
   </div>
-  <footer>© 2026 𝕺𝖇𝖎𝖙𝖔 𝖀𝖈𝖍𝖎𝖍𝖆</footer>
+</section>
+
+<section class="page" id="rid">
+  <div class="eyebrow">MANUAL CONFIGURATION</div>
+  <h1>RID CONSOLE</h1>
+  <p class="sub">Enter your two RID sequences manually.</p>
+
+  <div class="card">
+    <label for="rid1">RID SEQUENCE 01</label>
+    <input id="rid1" placeholder="Enter first RID" autocomplete="off">
+
+    <label for="rid2">RID SEQUENCE 02</label>
+    <input id="rid2" placeholder="Enter second RID" autocomplete="off">
+
+    <button class="btn primary" onclick="saveRids()">SAVE BOTH SEQUENCES</button>
+    <button class="btn" onclick="clearRids()">CLEAR</button>
+  </div>
+
+  <div class="card">
+    <h2>Saved sequences</h2>
+    <div class="stat"><span>Sequence 01</span><span id="saved1">Not entered</span></div>
+    <div class="stat"><span>Sequence 02</span><span id="saved2">Not entered</span></div>
+    <p class="sub">If a sequence starts with I, its first character is replaced by 12. Existing 12 prefixes are preserved.</p>
+  </div>
+</section>
+
+<section class="page" id="floating">
+  <div class="eyebrow">DISPLAY CONFIGURATION</div>
+  <h1>FLOATING PANEL</h1>
+  <div class="card">
+    <h2>Panel controls</h2>
+
+    <label>SHOW FLOATING PANEL</label>
+    <select id="floatToggle">
+      <option value="on">Enabled</option>
+      <option value="off">Disabled</option>
+    </select>
+
+    <label>WIDTH: <span id="widthText">250</span> px</label>
+    <input class="range" id="widthRange" type="range" min="180" max="340" value="250">
+
+    <label>OPACITY: <span id="opacityText">95</span>%</label>
+    <input class="range" id="opacityRange" type="range" min="40" max="100" value="95">
+
+    <label>PANEL MODE</label>
+    <select id="panelMode">
+      <option value="full">Expanded</option>
+      <option value="compact">Compact</option>
+    </select>
+
+    <button class="btn primary" onclick="savePanel()">SAVE PANEL SETTINGS</button>
+    <button class="btn" onclick="resetPanel()">RESET SETTINGS</button>
+  </div>
+  <p class="sub">This is an in-page floating panel. A system-wide Android overlay requires a native Android service and overlay permission.</p>
+</section>
+
+<section class="page" id="logs">
+  <div class="eyebrow">LOCAL HISTORY</div>
+  <h1>ACTIVITY LOG</h1>
+  <div class="card">
+    <div id="logList"><p class="sub">No activity yet.</p></div>
+    <button class="btn danger" onclick="clearLogs()">CLEAR LOGS</button>
+  </div>
+</section>
+</main>
+
+<div id="floatPanel">
+  <div class="floatHead" id="dragHandle">
+    <span>OBITO FLOATING</span>
+    <button onclick="toggleFloat()" style="background:none;color:white;border:0">×</button>
+  </div>
+  <div class="floatBody" id="floatBody">
+    <div>STATUS: <strong id="floatSession">IDLE</strong></div>
+    <p>RID sequences: <strong id="floatRidCount">0 / 2</strong></p>
+    <button class="btn" onclick="showPage('rid')">RID SETTINGS</button>
+  </div>
 </div>
+
+<div id="toast"></div>
+<footer>OBITO UCHIHA · LOCAL FRONTEND</footer>
+
 <script>
-const FIREBASE_URL = 'https://obito-app-default-rtdb.firebaseio.com';
-const WHITELIST_URL = 'https://api.github.com/repos/obito-uchiha-07/Portfolio/contents/whitelist.json';
-const MY_UID = '384969427';
-function getDeviceId() {
-  let id = localStorage.getItem('obito_device_id');
-  if (!id) {
-    const rand = Math.random().toString(36).substr(2, 6).toUpperCase();
-    const time = Date.now().toString(36).toUpperCase().slice(-4);
-    id = 'OB-' + rand + '-' + time;
-    localStorage.setItem('obito_device_id', id);
+const $ = id => document.getElementById(id);
+let logs = JSON.parse(localStorage.getItem("obito_logs") || "[]");
+let saved = JSON.parse(localStorage.getItem("obito_rids") || '["",""]');
+
+function toast(message){
+  $("toast").textContent=message;
+  $("toast").style.display="block";
+  setTimeout(()=>$("toast").style.display="none",2200);
+}
+
+function addLog(message){
+  logs.unshift(new Date().toLocaleString()+" — "+message);
+  logs=logs.slice(0,50);
+  localStorage.setItem("obito_logs",JSON.stringify(logs));
+  renderLogs();
+}
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  $(""+name).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+function normalizeRid(raw){
+  let value=String(raw||"").trim().replace(/\s+/g,"");
+  if(/^i/i.test(value)) value="12"+value.slice(1);
+  return value;
+}
+
+function saveRids(){
+  const a=normalizeRid($("rid1").value);
+  const b=normalizeRid($("rid2").value);
+
+  if(!a || !b){
+    toast("Enter both RID sequences first");
+    return;
   }
-  return id;
+
+  saved=[a,b];
+  localStorage.setItem("obito_rids",JSON.stringify(saved));
+  renderRids();
+  addLog("Two RID sequences saved locally");
+  toast("RID sequences saved");
 }
-const DEVICE_ID = getDeviceId();
-document.getElementById('deviceIdBox').textContent = DEVICE_ID;
-function copyDeviceId() { copyText(DEVICE_ID, 'Device ID'); }
-function copyUid() { copyText(MY_UID, 'WePlay UID'); }
-function copyText(text, label) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showCopyToast(label + ' copied!')).catch(fallbackCopy);
-  } else { fallbackCopy(); }
-  function fallbackCopy() {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); showCopyToast(label + ' copied!'); } catch(e) { alert('Copy: ' + text); }
-    document.body.removeChild(ta);
-  }
+
+function clearRids(){
+  saved=["",""];
+  $("rid1").value="";
+  $("rid2").value="";
+  localStorage.setItem("obito_rids",JSON.stringify(saved));
+  renderRids();
+  addLog("RID sequences cleared");
 }
-function showCopyToast(msg) {
-  const toast = document.getElementById('copyToast');
-  toast.textContent = '✅ ' + msg; toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2000);
+
+function renderRids(){
+  $("rid1").value=saved[0]||"";
+  $("rid2").value=saved[1]||"";
+  $("saved1").textContent=saved[0]||"Not entered";
+  $("saved2").textContent=saved[1]||"Not entered";
+  const count=saved.filter(Boolean).length;
+  $("ridCount").textContent=count+" / 2";
+  $("floatRidCount").textContent=count+" / 2";
 }
-async function checkApproval() {
-  const status = document.getElementById('lockStatus');
-  status.textContent = '⏳ Checking...'; status.className = 'status';
-  try {
-    const res = await fetch(WHITELIST_URL + '?t=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/vnd.github.v3+json' } });
-    if (!res.ok) throw new Error('API error');
-    const data = await res.json();
-    const decoded = JSON.parse(atob(data.content.replace(/\n/g, '')));
-    const approved = decoded.approved || [];
-    if (approved.includes(DEVICE_ID)) {
-      status.textContent = '✅ APPROVED! Opening...'; status.className = 'status ok';
-      setTimeout(() => {
-        document.getElementById('lockScreen').classList.add('hidden');
-        document.getElementById('mainApp').classList.remove('hidden');
-        loadAvatar();
-      }, 800);
-    } else { status.textContent = '❌ Not approved yet.'; status.className = 'status err'; }
-  } catch (e) { status.textContent = '⚠️ Error: ' + e.message; status.className = 'status err'; }
+
+function renderLogs(){
+  $("logList").innerHTML=logs.length
+    ? logs.map(x=>'<div class="log"></div>').join("")
+    : '<p class="sub">No activity yet.</p>';
+
+  [...$("logList").children].forEach((el,i)=>el.textContent=logs[i]);
 }
-async function requestAccess() {
-  const status = document.getElementById('lockStatus');
-  status.textContent = '📩 Sending request...'; status.className = 'status';
-  let ip = 'unknown';
-  try { const r = await fetch('https://api.ipify.org?format=json'); const d = await r.json(); ip = d.ip; } catch(e) {}
-  const requestData = {
-    deviceId: DEVICE_ID, time: new Date().toLocaleString('en-IN'), timestamp: Date.now(),
-    platform: navigator.platform || 'unknown',
-    deviceInfo: navigator.userAgent.match(/\(([^)]+)\)/)?.[1] || 'unknown',
-    browser: navigator.userAgent, screen: window.screen.width + 'x' + window.screen.height,
-    language: navigator.language || 'unknown',
-    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown',
-    ip: ip, status: 'pending'
-  };
-  try {
-    const key = DEVICE_ID.replace(/[^A-Z0-9-]/g, '');
-    const res = await fetch(FIREBASE_URL + '/requests/' + key + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(requestData) });
-    if (res.ok) { status.textContent = '✅ Request sent! Owner approve karega.'; status.className = 'status ok'; }
-    else { status.textContent = '❌ Failed. Try again.'; status.className = 'status err'; }
-  } catch (e) { status.textContent = '⚠️ Error: ' + e.message; status.className = 'status err'; }
+
+function clearLogs(){
+  logs=[];
+  localStorage.removeItem("obito_logs");
+  renderLogs();
+  toast("Logs cleared");
 }
-setTimeout(checkApproval, 1000);
-function loadAvatar() {
-  const box = document.getElementById('avatarBox');
-  const names = ['dp.jpg', 'dp.jpeg', 'dp.png'];
-  let i = 0;
-  function next() {
-    if (i >= names.length) return;
-    const img = new Image();
-    img.onload = () => { box.innerHTML = ''; box.appendChild(img); };
-    img.onerror = () => { i++; next(); };
-    img.src = names[i] + '?t=' + Date.now();
-  }
-  next();
+
+function applyPanel(){
+  const width=Number(localStorage.getItem("obito_width")||250);
+  const opacity=Number(localStorage.getItem("obito_opacity")||95);
+  const mode=localStorage.getItem("obito_mode")||"full";
+  const enabled=localStorage.getItem("obito_float")||"on";
+
+  $("widthRange").value=width;
+  $("opacityRange").value=opacity;
+  $("panelMode").value=mode;
+  $("floatToggle").value=enabled;
+  $("widthText").textContent=width;
+  $("opacityText").textContent=opacity;
+
+  $("floatPanel").style.width=width+"px";
+  $("floatPanel").style.opacity=opacity/100;
+  $("floatPanel").classList.toggle("hidden",enabled==="off");
+  $("floatBody").classList.toggle("hidden",mode==="compact");
+  $("floatStatus").textContent=enabled.toUpperCase();
 }
+
+function savePanel(){
+  localStorage.setItem("obito_width",$("widthRange").value);
+  localStorage.setItem("obito_opacity",$("opacityRange").value);
+  localStorage.setItem("obito_mode",$("panelMode").value);
+  localStorage.setItem("obito_float",$("floatToggle").value);
+  applyPanel();
+  addLog("Floating panel preferences updated");
+  toast("Panel settings saved");
+}
+
+function resetPanel(){
+  ["obito_width","obito_opacity","obito_mode","obito_float"].forEach(k=>localStorage.removeItem(k));
+  applyPanel();
+  toast("Panel settings reset");
+}
+
+["widthRange","opacityRange"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    $(id==="widthRange"?"widthText":"opacityText").textContent=$(id).value;
+    $("floatPanel").style[id==="widthRange"?"width":"opacity"]=
+      id==="widthRange"?$(id).value+"px":$(id).value/100;
+  });
+});
+
+["panelMode","floatToggle"].forEach(id=>{
+  $(id).addEventListener("change",()=>{
+    if(id==="panelMode") $("floatBody").classList.toggle("hidden",$(id).value==="compact");
+    else $("floatPanel").classList.toggle("hidden",$(id).value==="off");
+  });
+});
+
+function toggleFloat(){
+  $("floatPanel").classList.add("hidden");
+  $("floatToggle").value="off";
+  localStorage.setItem("obito_float","off");
+  $("floatStatus").textContent="OFF";
+}
+
+let dragging=false,offsetX=0,offsetY=0;
+$("dragHandle").addEventListener("pointerdown",e=>{
+  if(e.target.tagName==="BUTTON")return;
+  dragging=true;
+  const rect=$("floatPanel").getBoundingClientRect();
+  offsetX=e.clientX-rect.left;
+  offsetY=e.clientY-rect.top;
+  $("dragHandle").setPointerCapture(e.pointerId);
+});
+$("dragHandle").addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  $("floatPanel").style.left=(e.clientX-offsetX)+"px";
+  $("floatPanel").style.top=(e.clientY-offsetY)+"px";
+  $("floatPanel").style.right="auto";
+  $("floatPanel").style.bottom="auto";
+});
+$("dragHandle").addEventListener("pointerup",()=>dragging=false);
+$("dragHandle").addEventListener("pointercancel",()=>dragging=false);
+
+renderRids();
+renderLogs();
+applyPanel();
 </script>
 </body>
 </html>
